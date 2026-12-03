@@ -2,7 +2,8 @@
 
 > **Hackathon Problem N-CS-18 | Cybersecurity**  
 > **Team:** LOTS OF LOGIC • **College:** KalaignarKarunanidhi Institute Of Technology
-
+## Live Demo
+🔗 **Try SecureShip Live:** [https://secureship.onrender.com](https://shipsafe-yo2t.onrender.com)
 ## Overview
 
 **SecureShip** is a zero-config, one-click pre-deployment security scanner that runs **4 specialized engines in parallel** across repositories, ZIP bundles, local folders, and inline configurations—delivering a deterministic risk score, attack-surface blast radius map, step-by-step fix guidance, and 1-click automated hardening patches before code ships to production.
