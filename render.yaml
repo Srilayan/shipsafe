@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: secureship
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECURESHIP_DB_PATH
+        value: /tmp/secureship.db

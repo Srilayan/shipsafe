@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureShip — One-Click Pre-Deployment Security Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grid + radar glow -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <svg class="brand-shield" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 2L4 9V20.5C4 30.8 10.8 39.8 20 42.5C29.2 39.8 36 30.8 36 20.5V9L20 2Z" fill="#14B8A6" fill-opacity="0.18" stroke="#14B8A6" stroke-width="2.4"/>
+          <path d="M20 6.5V38C26.8 35.6 31.5 28.6 31.5 20.5V11.6L20 6.5Z" fill="#14B8A6"/>
+        </svg>
+        <div>
+          <div class="brand-name">SecureShip <span class="version-pill">v2.0</span></div>
+          <div class="brand-sub">Pre-Deployment Security &amp; Misconfiguration Scanner</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Workspace Views">
+        <button class="nav-pill active" data-view="launchpad">Launchpad</button>
+        <button class="nav-pill" data-view="results" id="navResultsBtn">Audit Control</button>
+        <button class="nav-pill" data-view="topology" id="navTopologyBtn">Blast Radius</button>
+        <button class="nav-pill" data-view="cicd">CI/CD Gate</button>
+        <button class="nav-pill" data-view="history">History <span class="badge-count" id="historyCountBadge">0</span></button>
+      </nav>
+
+      <div class="team-chip" title="Hackathon Problem N-CS-18 • Team LOTS OF LOGIC • KIT">
+        <span class="pulse-dot"></span>
+        <span>N-CS-18 • LOTS OF LOGIC</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: LAUNCHPAD -->
+    <section id="view-launchpad" class="view active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            ONE-CLICK PRE-DEPLOYMENT AUDIT • 4 PARALLEL ENGINES
+          </div>
+          <h1>Scan. Fix. <span class="text-gradient">Ship securely.</span></h1>
+          <p class="hero-lead">
+            Stop shipping leaked API keys, public S3 buckets, root containers, and critical CVEs.
+            Audit your entire repository or deployment bundle in one click — ranked by exploitability with copy-ready patches.
+          </p>
+
+          <div class="pillars-mini">
+            <div class="pillar-card">
+              <div class="pillar-icon icon-secrets">🔑</div>
+              <div>
+                <strong>Secret Scanner</strong>
+                <span>API keys, tokens, PEMs &amp; entropy</span>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon icon-iac">☁️</div>
+              <div>
+                <strong>Cloud &amp; IaC Checker</strong>
+                <span>Terraform, S3, IAM, TLS &amp; CORS</span>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon icon-container">🐳</div>
+              <div>
+                <strong>Docker / K8s Linter</strong>
+                <span>Root UID, privileged pods &amp; sockets</span>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon icon-deps">🛡️</div>
+              <div>
+                <strong>Dependency CVE Check</strong>
+                <span>npm, PyPI, Go, Maven + OSV.dev</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTAKE DOCK -->
+        <div class="intake-dock glass-card">
+          <div class="dock-tabs" role="tablist">
+            <button class="dock-tab active" data-tab="demo">⚡ Instant Demo</button>
+            <button class="dock-tab" data-tab="zip">📦 ZIP / Folder</button>
+            <button class="dock-tab" data-tab="git">🔗 Git Repo URL</button>
+            <button class="dock-tab" data-tab="snippet">💻 Code Sandbox</button>
+          </div>
+
+          <!-- Tab: Instant Demo -->
+          <div class="dock-panel active" id="tab-demo">
+            <p class="panel-hint">Launch a real 4-module parallel scan against a realistic multi-file project bundle in 1 click:</p>
+            <div class="sample-list" id="sampleList">
+              <div class="loading-skeleton">Loading sample targets...</div>
+            </div>
+          </div>
+
+          <!-- Tab: ZIP / Folder -->
+          <div class="dock-panel" id="tab-zip">
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-icon">⬆</div>
+              <h3>Drop your project <code>.zip</code> or source files here</h3>
+              <p>Zero config. Supports ZIP archives or selecting a local project folder directly.</p>
+              <div class="dropzone-actions">
+                <label class="btn btn-primary">
+                  Choose .ZIP Archive
+                  <input type="file" id="zipFileInput" accept=".zip" hidden />
+                </label>
+                <label class="btn btn-ghost">
+                  Select Project Folder
+                  <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
+                </label>
+              </div>
+              <div class="dropzone-meta" id="uploadStatusText">Max 25 MB • Binary assets automatically skipped</div>
+            </div>
+          </div>
+
+          <!-- Tab: Git Repo URL -->
+          <div class="dock-panel" id="tab-git">
+            <p class="panel-hint">Shallow-clone any public GitHub / Git repository and audit all 4 security layers:</p>
+            <div class="input-group">
+              <input type="url" id="gitUrlInput" class="text-input" placeholder="https://github.com/owner/repository" />
+              <button class="btn btn-primary" id="scanGitBtn">Scan Repository</button>
+            </div>
+            <div class="quick-chips">
+              <span class="chip-label">Quick format:</span>
+              <button class="chip-btn" data-url="https://github.com/OWASP/NodeGoat">OWASP/NodeGoat</button>
+              <button class="chip-btn" data-url="https://github.com/digininja/DVWA">DVWA</button>
+            </div>
+          </div>
+
+          <!-- Tab: Code Sandbox -->
+          <div class="dock-panel" id="tab-snippet">
+            <div class="sandbox-bar">
+              <input type="text" id="snippetFilename" class="text-input compact" value="Dockerfile" placeholder="Filename (e.g. Dockerfile, main.tf, config.js)" />
+              <select id="snippetPresetSelect" class="select-input">
+                <option value="custom">Load Vulnerable Preset...</option>
+                <option value="dockerfile">Vulnerable Dockerfile</option>
+                <option value="terraform">Exposed Terraform (S3 + SG)</option>
+                <option value="secrets">Leaked Keys (.js)</option>
+                <option value="k8s">Privileged K8s Pod</option>
+                <option value="pkg">Outdated package.json</option>
+              </select>
+            </div>
+            <textarea id="snippetEditor" class="code-editor" spellcheck="false">FROM node:latest
+WORKDIR /app
+COPY . .
+ENV JWT_SECRET=super-secret-baked-in-layer-99182
+USER root
+CMD ["node", "server.js"]</textarea>
+            <div class="sandbox-footer">
+              <span class="muted-text">Tip: Filename determines which engine(s) analyze it</span>
+              <button class="btn btn-primary" id="scanSnippetBtn">Run Live Audit</button>
+            </div>
+          </div>
+
+          <!-- Policy Gate Controls -->
+          <div class="policy-bar">
+            <div class="policy-slider-wrap">
+              <label for="gateThresholdInput">
+                CI Ship Gate Min Score: <strong id="gateThresholdValue">75</strong>/100
+              </label>
+              <input type="range" id="gateThresholdInput" min="50" max="95" step="5" value="75" />
+            </div>
+            <label class="toggle-check">
+              <input type="checkbox" id="liveOsvToggle" checked />
+              <span>Live OSV.dev CVE lookup</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE PARALLEL TELEMETRY DECK -->
+      <div class="telemetry-deck glass-card hidden" id="telemetryDeck">
+        <div class="telemetry-head">
+          <div class="telemetry-title">
+            <span class="radar-spinner"></span>
+            <div>
+              <strong id="telemetryProjectName">Initializing Parallel Scan...</strong>
+              <span id="telemetrySub" class="muted-text">Dispatching 4 independent security engines concurrently</span>
+            </div>
+          </div>
+          <span class="live-badge" id="telemetryBadge">SCANNING</span>
+        </div>
+        <div class="engine-channels" id="engineChannels">
+          <div class="channel-card" data-module="secrets">
+            <div class="channel-top"><span>🔑 Secret Scanner</span><span class="ch-status">Queued</span></div>
+            <div class="channel-bar"><div class="channel-fill"></div></div>
+            <div class="ch-meta">Keys, tokens, private certs &amp; entropy</div>
+          </div>
+          <div class="channel-card" data-module="iac">
+            <div class="channel-top"><span>☁️ Cloud &amp; IaC</span><span class="ch-status">Queued</span></div>
+            <div class="channel-bar"><div class="channel-fill"></div></div>
+            <div class="ch-meta">Terraform, S3, IAM, TLS &amp; CORS</div>
+          </div>
+          <div class="channel-card" data-module="container">
+            <div class="channel-top"><span>🐳 Docker / K8s</span><span class="ch-status">Queued</span></div>
+            <div class="channel-bar"><div class="channel-fill"></div></div>
+            <div class="ch-meta">Root UID, privileged pods &amp; limits</div>
+          </div>
+          <div class="channel-card" data-module="dependencies">
+            <div class="channel-top"><span>🛡️ Dependency CVE</span><span class="ch-status">Queued</span></div>
+            <div class="channel-bar"><div class="channel-fill"></div></div>
+            <div class="ch-meta">npm, PyPI, Go, Maven advisories</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: AUDIT CONTROL (RESULTS) -->
+    <section id="view-results" class="view">
+      <div class="empty-state glass-card" id="noResultsPlaceholder">
+        <h2>No active scan loaded</h2>
+        <p>Run a 1-click demo or upload a project from the Launchpad to inspect findings and remediations.</p>
+        <button class="btn btn-primary" data-jump="launchpad">Go to Launchpad</button>
+      </div>
+
+      <div id="resultsDashboard" class="hidden">
+        <!-- Before/After Delta Banner (visible after Auto-Fix) -->
+        <div class="delta-banner hidden" id="deltaBanner"></div>
+
+        <!-- Top Bento Summary -->
+        <div class="bento-top">
+          <!-- Gauge Card -->
+          <div class="glass-card gauge-card">
+            <div class="gauge-wrap" id="scoreGaugeContainer"></div>
+            <div class="gate-stamp-wrap">
+              <div class="gate-stamp" id="gateStamp">BLOCKED</div>
+              <p class="gate-reason" id="gateReason"></p>
+            </div>
+            <div class="live-policy-adjust">
+              <label>Policy Gate Threshold: <strong id="resultsThresholdVal">75</strong></label>
+              <input type="range" id="resultsThresholdSlider" min="50" max="95" step="5" value="75" />
+            </div>
+          </div>
+
+          <!-- Telemetry & Breakdown Card -->
+          <div class="glass-card metrics-card">
+            <div class="metrics-header">
+              <div>
+                <h2 id="resProjectName">Project Name</h2>
+                <div class="res-meta" id="resMetaInfo"></div>
+              </div>
+              <div class="action-cluster">
+                <button class="btn btn-teal" id="autoFixAllBtn">✨ Auto-Fix &amp; Re-Scan</button>
+                <a class="btn btn-ghost" id="downloadPatchedBtn" href="#" download>⬇ Hardened ZIP</a>
+                <div class="dropdown-export">
+                  <button class="btn btn-ghost" id="exportToggleBtn">Export ▾</button>
+                  <div class="export-menu hidden" id="exportMenu">
+                    <a id="exportSarifLink" href="#" download>SARIF 2.1.0 (.sarif.json)</a>
+                    <a id="exportJsonLink" href="#" download>Full Audit (.json)</a>
+                    <a id="exportMdLink" href="#" download>Security Report (.md)</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="severity-strip" id="severityStrip"></div>
+            <div class="module-health-grid" id="moduleHealthGrid"></div>
+          </div>
+        </div>
+
+        <!-- Findings Explorer Split View -->
+        <div class="explorer-toolbar glass-card">
+          <div class="filter-pills" id="moduleFilterPills">
+            <button class="filter-pill active" data-module="all">All Modules</button>
+            <button class="filter-pill" data-module="secrets">🔑 Secrets</button>
+            <button class="filter-pill" data-module="iac">☁️ Cloud &amp; IaC</button>
+            <button class="filter-pill" data-module="container">🐳 Docker / K8s</button>
+            <button class="filter-pill" data-module="dependencies">🛡️ Dependencies</button>
+          </div>
+          <div class="toolbar-right">
+            <input type="search" id="findingSearchInput" class="text-input compact" placeholder="Filter by rule, file, CVE..." />
+            <label class="toggle-check">
+              <input type="checkbox" id="revealSecretsToggle" />
+              <span>Reveal raw secrets</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="explorer-split">
+          <div class="findings-list" id="findingsList"></div>
+          <aside class="remediation-drawer glass-card" id="remediationDrawer">
+            <div class="drawer-empty">Select any finding to inspect exploit impact, step-by-step fix, and code diff.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BLAST RADIUS TOPOLOGY -->
+    <section id="view-topology" class="view">
+      <div class="glass-card topology-shell">
+        <div class="section-head">
+          <div>
+            <h2>Pre-Deployment Attack Surface &amp; Blast Radius</h2>
+            <p class="muted-text">Interactive propagation map connecting detected flaws across your code, dependencies, containers, and cloud layers.</p>
+          </div>
+          <button class="btn btn-ghost" data-jump="results">Back to Findings</button>
+        </div>
+        <div id="topologyCanvasWrap" class="topology-canvas-wrap"></div>
+        <div class="hotspot-section">
+          <h3>High-Risk File Hotspots</h3>
+          <div class="hotspot-grid" id="hotspotGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CI/CD GATE -->
+    <section id="view-cicd" class="view">
+      <div class="glass-card cicd-shell">
+        <div class="section-head">
+          <div>
+            <h2>Zero-Config CI/CD Pre-Deploy Ship Gate</h2>
+            <p class="muted-text">Block risky builds automatically in GitHub Actions or local pre-push hooks before code reaches production.</p>
+          </div>
+          <div class="badge-gate-preview" id="ciThresholdBadge">Gate Policy: Score &ge; 75 &amp; 0 Critical</div>
+        </div>
+        <div class="cicd-grid">
+          <div class="cicd-card">
+            <div class="cicd-card-head">
+              <strong>.github/workflows/secureship-gate.yml</strong>
+              <button class="btn btn-ghost btn-sm" id="copyGhActionBtn">Copy YAML</button>
+            </div>
+            <pre class="code-block" id="ghActionCode"></pre>
+          </div>
+          <div class="cicd-card">
+            <div class="cicd-card-head">
+              <strong>CLI / Pre-Deploy REST Gate Check</strong>
+              <button class="btn btn-ghost btn-sm" id="copyCliGateBtn">Copy Script</button>
+            </div>
+            <pre class="code-block" id="cliGateCode"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: HISTORY -->
+    <section id="view-history" class="view">
+      <div class="glass-card history-shell">
+        <div class="section-head">
+          <div>
+            <h2>Audit History &amp; Remediation Ledger</h2>
+            <p class="muted-text">Persisted scans stored locally in SQLite. Reload any scan or compare before/after hardening.</p>
+          </div>
+          <button class="btn btn-ghost" id="refreshHistoryBtn">Refresh</button>
+        </div>
+        <div id="historyTableWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/js/visualizers.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

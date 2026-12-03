@@ -1,0 +1,7 @@
+.git
+__pycache__
+*.pyc
+secureship.db
+.venv
+venv
+tests
