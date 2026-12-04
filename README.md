@@ -1,6 +1,6 @@
 # SecureShip — One-Click Pre-Deployment Security & Misconfiguration Scanner
 
-> **Hackathon Problem N-CS-18 | Cybersecurity**  
+> **Hackathon Problem N-CS_18 | Cybersecurity**  
 > **Team:** LOTS OF LOGIC • **College:** KalaignarKarunanidhi Institute Of Technology
 ## Live Demo
 🔗 **Try SecureShip Live:** [https://secureship.onrender.com](https://shipsafe-yo2t.onrender.com)
@@ -22,7 +22,7 @@ cd "e:\Anti Gravity\secureship"
 C:\Users\theva\AppData\Local\Python\pythoncore-3.15-64\python.exe run.py --open
 ```
 
-Then open **http://127.0.0.1:8000** in your browser.
+Then open **http://127.0.0.1:8000** in your browser.IF LINK NOT WORK
 
 ## Running Tests
 
