@@ -22,7 +22,7 @@ cd "e:\Anti Gravity\secureship"
 C:\Users\theva\AppData\Local\Python\pythoncore-3.15-64\python.exe run.py --open
 ```
 
-Then open **http://127.0.0.1:8000** in your browser.
+Then open **http://127.0.0.1:8000** in your browser.(if url not work)
 
 ## Running Tests
 
